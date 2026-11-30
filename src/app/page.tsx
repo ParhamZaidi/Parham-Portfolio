@@ -1,13 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import Carousel from "@/components/Carousel";
 import NameStarBurst from "@/components/NameStarBurst";
 import ToolsMarquee from "@/components/ToolsMarquee";
+import PassportModal from "@/components/PassportModal";
 
 export default function Home() {
+  const [passportOpen, setPassportOpen] = useState(false);
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-bg transition-colors duration-500">
       <AnimatedBackground />
@@ -45,7 +49,7 @@ export default function Home() {
               it used to pull "Parham Ailia" noticeably left, worse on
               mobile where there's less room either side. */}
           <span className="absolute left-full top-1/2 -translate-y-1/2 ml-2 md:ml-4">
-            <NameStarBurst />
+            <NameStarBurst onClick={() => setPassportOpen(true)} />
           </span>
         </h1>
         <p className="text-[15px] font-light text-fg/35 mt-2.5 tracking-[2px]">
@@ -67,6 +71,8 @@ export default function Home() {
       >
         <Carousel />
       </motion.div>
+
+      <PassportModal open={passportOpen} onClose={() => setPassportOpen(false)} />
     </main>
   );
 }

@@ -14,7 +14,7 @@ const VISIBLE_DURATION = 5000;
 const DESKTOP_PHOTO = { size: 79, x: 46, y: -82 };
 const MOBILE_PHOTO = { size: 50, x: -34, y: -58 };
 
-export default function NameStarBurst() {
+export default function NameStarBurst({ onClick }: { onClick?: () => void }) {
   const [visible, setVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -45,7 +45,22 @@ export default function NameStarBurst() {
   const photo = isMobile ? MOBILE_PHOTO : DESKTOP_PHOTO;
 
   return (
-    <span className="relative inline-flex items-center justify-center">
+    <span
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (onClick && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      data-cursor={onClick ? "Flip through" : undefined}
+      aria-label={onClick ? "Open my passport" : undefined}
+      className={`relative inline-flex items-center justify-center ${
+        onClick ? "cursor-pointer" : ""
+      }`}
+    >
       <PiSparkleFill size={40} color="#8b5cf6" />
       <AnimatePresence>
         {visible && (

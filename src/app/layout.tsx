@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import PlaygroundTools from "@/components/PlaygroundTools";
-import IntroLoader from "@/components/IntroLoader";
+import IntroGate from "@/components/IntroGate";
 import SideDock from "@/components/SideDock";
 import CustomCursor from "@/components/CustomCursor";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -40,7 +40,7 @@ export default function RootLayout({
         <ThemeProvider>
           <LetterModalProvider>
             <PlaygroundTools>{children}</PlaygroundTools>
-            <IntroLoader />
+            <IntroGate />
             <SideDock />
             <CustomCursor />
           </LetterModalProvider>
